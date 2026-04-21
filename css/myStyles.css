@@ -1,0 +1,271 @@
+body {
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  color: #2c2c2c;                                   /* font color requirement */
+  background-color: #f4ede2;                        /* custom background color requirement */
+  margin: 0;
+  padding: 0;
+}
+
+/* Headings use a different font to create visual hierarchy */
+h1, h2, h3 {
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  color: #3b2f2f;                                      /* font color for headings */
+}
+
+/* Style all links */
+a {
+  color: #3e514d;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Style all images so they never overflow their container */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* ---------------------------------------------------------------
+   2. #navbar  (DIV 1 of 3 required layout divs)
+   Sticky top navigation bar.
+--------------------------------------------------------------- */
+#navbar {
+  background-color: #3a403c;
+  padding: 14px 30px;
+  position:top right;
+  top: 0;
+  z-index: 100;
+}
+
+#navbar nav {
+  display: flex;
+  gap: 30px;
+  justify-content: flex-end;
+}
+
+#navbar nav a {
+  color: #e9decb;  /* font color — light on dark background */
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+#navbar nav a:hover {
+  color: #d4a96a;
+  text-decoration: none;
+}
+
+
+/* ---------------------------------------------------------------
+   3. #hero  (DIV 2 of 3 required layout divs)
+   Large header banner with a warm background.
+--------------------------------------------------------------- */
+#hero {
+  background: url("../assets/img/moutains.jpeg");   /* custom background color — distinct from page bg */
+  background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+  color: #deddd7;              /* font color — light text on dark background */
+  text-align: center;
+  padding: 80px 20px;
+}
+
+#hero h1 {
+  font-size: 3rem;
+  color: #545c52;   /* override the global heading color for the hero */
+  margin-bottom: 10px;
+}
+
+#hero p {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #463e37;
+}
+
+
+/* ---------------------------------------------------------------
+   4. #intro
+   Centered text block below the hero.
+--------------------------------------------------------------- */
+#intro {
+  max-width: 750px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+#intro h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+
+/* ---------------------------------------------------------------
+   5. #lessons
+   Nested list section. Adds spacing and a left border accent.
+--------------------------------------------------------------- */
+#lessons {
+  max-width: 750px;
+  margin: 0 auto 50px auto;
+  padding: 0 20px;
+}
+
+#lessons h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+/* Style the outer ordered list */
+#lessons ol {
+  line-height: 2;
+  padding-left: 20px;
+}
+
+/* Style the inner unordered lists */
+#lessons ul {
+  color: #5a4a4a;   /* font color — slightly muted for sub-items */
+  font-size: 0.95rem;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+/* ---------------------------------------------------------------
+   7. #video-section
+   Wrapper for the YouTube iframe embed.
+--------------------------------------------------------------- */
+#video-section {
+  max-width: 750px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+#video-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+/* .video-wrapper keeps the iframe centered and constrained */
+.video-wrapper {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.video-wrapper iframe {
+  border: 3px solid #384f55;
+  border-radius: 4px;
+}
+
+
+/* ---------------------------------------------------------------
+   8. #gallery  +  .gallery-grid  (DIV 3 of 3 required layout divs)
+   Photo gallery section with a 5-column CSS grid.
+--------------------------------------------------------------- */
+#gallery {
+  padding: 50px 30px;
+  background-color: #6b7671;
+  text-align: center;
+  scroll-margin-top: 70px; /* should match the height of your navbar */
+}
+
+#gallery h2 {
+  color: #f5f0e8;   /* font color — light on dark */
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+#gallery p {
+  color: #e8d5c4;   /* font color — muted light */
+  margin-bottom: 30px;
+}
+
+/* The gallery grid: 5 columns, equal width, small gap between photos */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;        /* crops photos to fill their cell evenly */
+  border-radius: 4px;
+  border: 2px solid #5a4a4a;
+  transition: transform 0.2s ease;   /* subtle hover zoom effect */
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.04);
+  border-color: #d4a96a;
+}
+
+/* On smaller screens, collapse to 3 columns */
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* On mobile, collapse to 2 columns */
+@media (max-width: 500px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ---------------------------------------------------------------
+   9. #tableau-section
+   Wrapper for the Tableau embed.
+--------------------------------------------------------------- */
+#tableau-section {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+#tableau-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.tableauPlaceholder {
+  margin-top: 20px;
+  border: 3px solid #3b2f2f;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------------
+   10. #footer
+   Bottom navigation.
+--------------------------------------------------------------- */
+#footer {
+  background-color: #2f363b;
+  color: #e8d5c4;         /* font color */
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 0.9rem;
+}
+
+#footer a {
+  color: #d4a96a;
+  font-family: 'Trebuchet MS', Helvetica, sans-serif;
+}
+
+#footer a:hover {
+  color: #f5f0e8;
+}
