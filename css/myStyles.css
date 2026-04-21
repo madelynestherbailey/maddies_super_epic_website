@@ -66,11 +66,7 @@ img {
    Large header banner with a warm background.
 --------------------------------------------------------------- */
 #hero {
-  background: url("../assets/img/moutains.jpeg");   /* custom background color — distinct from page bg */
-  background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
+  background: #B3BECA;
   color: #deddd7;              /* font color — light text on dark background */
   text-align: center;
   padding: 80px 20px;
