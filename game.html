@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <title>Let's Play a Game!</title>
+
+  <!-- Font Awesome -->
+  <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+  <!-- Site fonts (Bootstrap theme) -->
+  <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" />
+
+  <!-- Game fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Site CSS (Bootstrap + your theme overrides) -->
+  <link href="css/styles.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink:    #1a1714;
+      --mid:    #4a4540;
+      --light:  #8a847e;
+      --rule:   #d4cfc9;
+      --bg:     #f7f5fa;
+      --card:   #ffffff;
+      --accent: #8b5e3c;
+      --accent2:#002E5D;
+      --correct:#3a7d52;
+      --wrong:  #b94040;
+    }
+
+    #mainNav.navbar-light .navbar-nav .nav-link {
+  color: #000000 !important;
+}
+
+body {
+      background-image: url("assets/img/moutains.jpeg");
+       background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Push content below the fixed navbar */
+    .game-wrapper {
+      padding-top: 80px;
+      min-height: 100vh;
+      background: rgba(247, 245, 250, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 60px;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .game-header {
+      text-align: center;
+      margin: 36px 0 32px;
+    }
+    .game-header .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .game-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .game-header p {
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--light);
+    }
+
+    .scoreboard {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .score-pill {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 50px;
+      padding: 6px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: .06em;
+      color: var(--mid);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .score-pill span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      max-width: 560px;
+      height: 3px;
+      background: var(--rule);
+      border-radius: 2px;
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width .4s ease;
+    }
+
+    .game-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 40px 40px 36px;
+      box-shadow: 0 2px 24px rgba(0,0,0,.06);
+      animation: fadeUp .35s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-num {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 20px;
+    }
+    .hint {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--mid);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .scrambled-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+    .letter-tile {
+      width: 44px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border: 1.5px solid var(--rule);
+      border-radius: 3px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+      animation: tileIn .25s ease both;
+    }
+    @keyframes tileIn {
+      from { opacity: 0; transform: scale(.85); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+    .guess-input {
+      flex: 1;
+      padding: 11px 16px;
+      border: 1.5px solid var(--rule);
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--bg);
+      outline: none;
+      transition: border-color .2s;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .guess-input:focus { border-color: var(--accent); }
+    .guess-input.shake {
+      animation: shake .35s ease;
+      border-color: var(--wrong);
+    }
+    @keyframes shake {
+      0%,100%{ transform: translateX(0); }
+      20%    { transform: translateX(-6px); }
+      40%    { transform: translateX(6px); }
+      60%    { transform: translateX(-4px); }
+      80%    { transform: translateX(4px); }
+    }
+
+    .btn-submit {
+      padding: 11px 22px;
+      background: var(--accent2);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .btn-submit:hover  { background: #001f3f; }
+    .btn-submit:active { transform: scale(.97); }
+
+    .feedback {
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 16px;
+      font-size: 13px;
+      min-height: 20px;
+      letter-spacing: .02em;
+    }
+    .feedback.correct { color: var(--correct); font-weight: 500; }
+    .feedback.wrong   { color: var(--wrong); }
+
+    .skip-btn {
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      color: var(--light);
+      cursor: pointer;
+      margin-top: 20px;
+      letter-spacing: .05em;
+      text-decoration: underline;
+      display: block;
+    }
+    .skip-btn:hover { color: var(--mid); }
+
+    .win-screen {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 56px 40px;
+      box-shadow: 0 2px 24px rgba(0,0,0,.06);
+      text-align: center;
+      animation: fadeUp .4s ease both;
+      display: none;
+    }
+    .win-screen .trophy { font-size: 3rem; margin-bottom: 16px; }
+    .win-screen h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 2.4rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .win-screen p {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--light);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .win-score {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .win-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 32px;
+    }
+    .btn-play-again {
+      padding: 13px 36px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-play-again:hover { background: #724d30; }
+
+    @media (max-width: 500px) {
+      .game-card, .win-screen { padding: 28px 20px; }
+      .letter-tile { width: 38px; height: 44px; font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Let's Play a Game!</title>
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body>
+        <!-- Navigation-->
+ <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="resume.html">Resume</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="fromScratch.html">People</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="game.html">Game</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        </header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYU Word Unscramble</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- ── GAME CONTENT ── -->
+  <div class="game-wrapper">
+
+    <div class="game-header">
+      <div class="eyebrow">Cougar Country</div>
+      <h1>BYU &amp; Provo<br/>Word Unscramble</h1>
+      <p>Unscramble 10 words all about BYU and the Provo area.</p>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-pill">Score <span id="scoreDisplay">0</span></div>
+      <div class="score-pill">Streak <span id="streakDisplay">0</span> 🔥</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+
+    <div class="game-card" id="gameCard">
+      <div class="question-num" id="questionNum">Word 1 of 10</div>
+      <div class="hint" id="hintText"></div>
+      <div class="scrambled-wrap" id="scrambledWrap"></div>
+      <div class="input-row">
+        <input
+          type="text"
+          class="guess-input"
+          id="guessInput"
+          placeholder="Your answer..."
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        />
+        <button class="btn-submit" id="submitBtn">Check</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <button class="skip-btn" id="skipBtn">Skip this word →</button>
+    </div>
+
+    <div class="win-screen" id="winScreen">
+      <div class="trophy">🏆</div>
+      <h2>Nice work, Cougar!</h2>
+      <p>You made it through all 10 words.</p>
+      <div class="win-score" id="finalScore">0</div>
+      <div class="win-label">points</div>
+      <button class="btn-play-again" onclick="startGame()">Play Again</button>
+    </div>
+
+  </div><!-- /game-wrapper -->
+
+  <!-- Bootstrap JS (required for mobile navbar toggle) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Site scripts (handles navbar scroll/hide behavior) -->
+  <script src="js/scripts.js"></script>
+
+  <script>
+    const words = [
+      { word: "COUGARS",    hint: "🐾 BYU's beloved mascot and team name" },
+      { word: "TIMPANOGOS", hint: "🏔️ The iconic mountain looming over Utah Valley" },
+      { word: "COUGAREAT",  hint: "🍕 BYU's main campus food court" },
+      { word: "JIMMER",     hint: "🏀 Legendary BYU basketball player — Fredette" },
+      { word: "HELAMAN",    hint: "🏠 Popular freshman residence halls on campus" },
+      { word: "LAVELL",     hint: "🏈 Famous BYU football coach (Edwards)" },
+      { word: "MARRIOTT",   hint: "💼 Name of BYU's business school" },
+      { word: "MAESER",     hint: "📚 BYU's founding principal, Karl G. ___" },
+      { word: "WILKINSON",  hint: "🎓 BYU's student center, nicknamed 'The Wilk'" },
+      { word: "UTAH LAKE",  hint: "💧 The large freshwater lake just west of Provo" },
+    ];
+
+    let queue = [], current = null, score = 0, streak = 0, wordIndex = 0, attempts = 0;
+
+    function scramble(word) {
+      const letters = word.replace(/ /g, '').split('');
+      let scrambled, tries = 0;
+      do {
+        for (let i = letters.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [letters[i], letters[j]] = [letters[j], letters[i]];
+        }
+        scrambled = letters.join('');
+        tries++;
+      } while (scrambled === word.replace(/ /g, '') && tries < 20);
+      return scrambled;
+    }
+
+    function renderTiles(scrambled) {
+      const wrap = document.getElementById('scrambledWrap');
+      wrap.innerHTML = '';
+      scrambled.split('').forEach((ch, i) => {
+        const tile = document.createElement('div');
+        tile.className = 'letter-tile';
+        tile.textContent = ch;
+        tile.style.animationDelay = `${i * 40}ms`;
+        wrap.appendChild(tile);
+      });
+    }
+
+    function loadWord() {
+      if (wordIndex >= queue.length) { showWin(); return; }
+      current = queue[wordIndex];
+      attempts = 0;
+      document.getElementById('questionNum').textContent = `Word ${wordIndex + 1} of ${queue.length}`;
+      document.getElementById('hintText').textContent = current.hint;
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('feedback').className = 'feedback';
+      document.getElementById('guessInput').value = '';
+      document.getElementById('guessInput').className = 'guess-input';
+      document.getElementById('guessInput').focus();
+      renderTiles(scramble(current.word));
+      updateProgress();
+    }
+
+    function checkAnswer() {
+      const input = document.getElementById('guessInput');
+      const feedback = document.getElementById('feedback');
+      const guess = input.value.trim().toUpperCase();
+      if (!guess) return;
+      attempts++;
+      if (guess === current.word) {
+        const pts = Math.max(3 - attempts + 1, 1);
+        score += pts; streak += 1; wordIndex++;
+        feedback.textContent = attempts === 1 ? `✓ Perfect! +${pts} points` : `✓ Correct! +${pts} point${pts > 1 ? 's' : ''}`;
+        feedback.className = 'feedback correct';
+        updateScore();
+        setTimeout(loadWord, 900);
+      } else {
+        streak = 0;
+        updateScore();
+        input.classList.add('shake');
+        setTimeout(() => input.classList.remove('shake'), 400);
+        if (attempts >= 3) {
+          feedback.textContent = `The answer was: ${current.word}`;
+          feedback.className = 'feedback wrong';
+          wordIndex++;
+          setTimeout(loadWord, 1600);
+        } else {
+          feedback.textContent = `Not quite — try again! (${3 - attempts} hint${3 - attempts !== 1 ? 's' : ''} left)`;
+          feedback.className = 'feedback wrong';
+        }
+        input.value = ''; input.focus();
+      }
+    }
+
+    function skipWord() {
+      streak = 0; updateScore();
+      document.getElementById('feedback').textContent = `Skipped! The answer was: ${current.word}`;
+      document.getElementById('feedback').className = 'feedback wrong';
+      wordIndex++;
+      setTimeout(loadWord, 1400);
+    }
+
+    function updateScore() {
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('streakDisplay').textContent = streak;
+    }
+
+    function updateProgress() {
+      document.getElementById('progressFill').style.width = (wordIndex / queue.length * 100) + '%';
+    }
+
+    function showWin() {
+      document.getElementById('gameCard').style.display = 'none';
+      document.getElementById('winScreen').style.display = 'block';
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('progressFill').style.width = '100%';
+    }
+
+    function startGame() {
+      score = 0; streak = 0; wordIndex = 0;
+      queue = [...words].sort(() => Math.random() - 0.5);
+      updateScore();
+      document.getElementById('winScreen').style.display = 'none';
+      document.getElementById('gameCard').style.display = 'block';
+      loadWord();
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', checkAnswer);
+    document.getElementById('skipBtn').addEventListener('click', skipWord);
+    document.getElementById('guessInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkAnswer();
+    });
+
+    startGame();
+  </script>
+
+</body>
+</html>
